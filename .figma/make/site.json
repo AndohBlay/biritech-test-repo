@@ -1,0 +1,10 @@
+{
+  "description": "This platform empowers Biri Technical Institute students to access academic results, reading materials, and self-placement options through a secure dashboard.",
+  "robots": {
+    "index": false
+  },
+  "accessibility": {
+    "addBypassLinks": false,
+    "ignoreReducedMotion": false
+  }
+}

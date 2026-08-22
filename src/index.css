@@ -1,0 +1,155 @@
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=DM+Serif+Display:ital@0;1&family=JetBrains+Mono:wght@400;500&display=swap');
+@import 'tailwindcss';
+
+:root {
+  --navy: #0d2b6e;
+  --navy-mid: #163580;
+  --navy-light: #1e4299;
+  --navy-pale: #f8fafc;
+  --gold: #f0a500;
+  --gold-light: #fbbf24;
+  --background: #ffffff;
+  --foreground: #0d1b3e;
+  --card: #ffffff;
+  --card-foreground: #0d1b3e;
+  --primary: #0d2b6e;
+  --primary-foreground: #ffffff;
+  --secondary: #f8fafc;
+  --secondary-foreground: #0d2b6e;
+  --muted: #eef3fb;
+  --muted-foreground: #5a6a8a;
+  --accent: #f0a500;
+  --accent-foreground: #0d1b3e;
+  --border: #e6ebf5;
+  --ring: #0d2b6e;
+  --radius: 10px;
+  --sidebar-width: 260px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Outfit', sans-serif;
+  background-color: #ffffff;
+  color: var(--foreground);
+  margin: 0;
+  padding: 0;
+}
+
+h1, h2, h3, h4, h5 {
+  font-family: 'Outfit', sans-serif;
+  font-weight: 700;
+}
+
+.font-serif {
+  font-family: 'DM Serif Display', serif;
+}
+
+.font-mono-data {
+  font-family: 'JetBrains Mono', monospace;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: var(--muted-foreground); }
+
+/* Smooth transitions */
+a, button { transition: all 0.2s ease; }
+
+/* Geometric footer background pattern */
+.geo-bg {
+  background-image:
+    linear-gradient(rgba(13,43,110,0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(13,43,110,0.05) 1px, transparent 1px);
+  background-size: 40px 40px;
+}
+
+/* ---------------------------------------------------------
+   Responsive grid utilities — used across dashboard pages
+   so every 2/3-column layout collapses cleanly on mobile.
+--------------------------------------------------------- */
+.grid-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.5rem;
+}
+.grid-3 {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1rem;
+}
+@media (max-width: 860px) {
+  .grid-3 { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 768px) {
+  .grid-2 { grid-template-columns: 1fr; gap: 1rem; }
+}
+@media (max-width: 560px) {
+  .grid-3 { grid-template-columns: 1fr; }
+}
+
+/* Image treatment used on trade/program photo cards */
+.photo-card { position: relative; overflow: hidden; border-radius: 18px; }
+.photo-card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transform: scale(1.04);
+  transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+  backface-visibility: hidden;
+}
+.photo-card:hover img { transform: scale(1.14); }
+
+/* Login split-screen responsiveness */
+@media (max-width: 900px) {
+  .login-visual-panel { display: none !important; }
+  .login-form-panel { max-width: 100% !important; }
+}
+
+/* Notification dropdown */
+.notif-dropdown {
+  position: absolute;
+  top: calc(100% + 10px);
+  right: 0;
+  width: 340px;
+  max-width: 90vw;
+  background: #fff;
+  border-radius: 14px;
+  border: 1px solid var(--border);
+  box-shadow: 0 20px 60px rgba(13,43,110,0.18);
+  overflow: hidden;
+  z-index: 200;
+}
+@media (max-width: 480px) {
+  .notif-dropdown { width: 300px; right: -50px; }
+}
+
+/* Toast notifications */
+.toast-stack {
+  position: fixed;
+  bottom: 1.25rem;
+  right: 1.25rem;
+  z-index: 500;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  max-width: calc(100vw - 2.5rem);
+}
+.toast {
+  background: var(--navy);
+  color: #fff;
+  padding: 0.85rem 1.1rem;
+  border-radius: 10px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  box-shadow: 0 12px 32px rgba(0,0,0,0.25);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 260px;
+}
